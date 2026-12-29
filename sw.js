@@ -1,0 +1,5 @@
+// Sparar sidan i telefonen så att den fungerar utan nät. Byt V när någon fil ändras, så hämtas allt på nytt
+const V='tt486-d4dc349d10',F=["index.html", "audio.js", "emulators.js", "wdosbox.js", "wdosbox.wasm", "wlibzip.js", "wlibzip.wasm", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "LICENSE.txt"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(['./',...F].map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('tt486-')&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;e.respondWith(caches.open(V).then(c=>c.match(e.request,{ignoreSearch:true})).then(r=>r||fetch(e.request)))});

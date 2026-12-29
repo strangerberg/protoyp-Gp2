@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8">
+<title>Två tummar 486</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Två tummar"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#101614"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--hot:#ffdf3d;--panel:#26302e}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#101614;color:#fff;font:500 16px/1.4 'Barlow Condensed','Arial Narrow',Arial,sans-serif;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+[hidden]{display:none!important}
+button,.pick{font:inherit;color:#fff;background:var(--panel);border:0;border-radius:6px;min-height:44px;min-width:44px;padding:6px 12px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,.pick:focus-within{outline:3px solid var(--hot);outline-offset:2px}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
+#scr{position:absolute;background:#000;touch-action:none}#ck3{position:absolute;pointer-events:none}#ck2{position:absolute;pointer-events:none;image-rendering:pixelated}#lcd{left:50%;top:8px;transform:translateX(-50%);width:min(170px,26%);border-radius:6px;border:2px solid #0008}
+.side{position:absolute;top:0;bottom:0;touch-action:none}
+.z{position:absolute;display:grid;place-items:center;background:#ffffff16;border:2px solid #ffffff50;text-shadow:0 1px 3px #000;font-weight:600;pointer-events:none}
+.z.on{background:#ffdf3d55;border-color:var(--hot)}
+.top{position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:6px}
+#tl,#tr{display:grid;grid-template-columns:1fr 1fr;gap:5px}#tl button,#tr button{background:#26302ecc;padding:4px 1px;font-size:14px;min-width:0}
+.z{font-size:clamp(14px,2vmax,19px)}#zl,#zr{font-size:30px}
+#tl,#tr{pointer-events:none}#tl button,#tr button{pointer-events:auto;transition:opacity .25s}#info{transition:opacity .25s}.drive #tl button:not([data-k="80"]),.drive #tr button,.drive #info{opacity:0;pointer-events:none}
+#nav,#okk{position:absolute;bottom:8px;display:none;gap:6px;touch-action:none}#nav{left:6px;width:min(186px,42%);grid-template:repeat(3,54px)/repeat(3,1fr)}#okk{right:6px;width:min(150px,40%);grid-template:84px 54px/1fr}
+.meny #nav,.meny #okk{display:grid}.meny .side,.meny #tl,.meny #tr [data-k]{display:none!important}
+#nav button,#okk button{margin:0;min-width:0;font-size:26px;font-weight:600;background:#26302ed9;border:2px solid #ffffff50;border-radius:12px;color:#fff;touch-action:none}#okk button{font-size:20px}#nav button.on,#okk button.on{background:#5b5426;border-color:var(--hot)}
+/* Gammal dator: beige skärm runt bilden i stående läge, tangenter i samma plast */
+#ram,#tb{position:absolute;display:none;pointer-events:none}
+.retro.up #ram{display:block;background:linear-gradient(#e6dfc8,#d2c9ae 70%,#beb497);border-radius:14px 14px 10px 10px;box-shadow:inset 0 1px 0 #fffbe9,inset 0 -3px 0 #a1977a}
+#ram::before{content:'';position:absolute;inset:8px 10px 32px;background:#2b2a26;border-radius:9px;box-shadow:0 0 0 1px #a1977a,inset 0 0 0 2px #171613}
+#ram span{position:absolute;left:18px;bottom:8px;font-size:12px;line-height:16px;font-weight:700;color:#6b634c}#ram i{position:absolute;right:20px;bottom:12px;width:14px;height:6px;border-radius:2px;background:#5ee06a;box-shadow:0 0 6px #5ee06a}
+.retro.up #tb{display:block;left:0;right:0;bottom:0;background:linear-gradient(#cfc6ab,#bdb396);border-top:2px solid #ece5cf;border-radius:12px 12px 0 0}
+.retro.up .z,.retro.up #tl button,.retro.up #tr button,.retro.up #fk button,.retro.up #nav button,.retro.up #okk button{background:linear-gradient(#efe9d6,#d9d0b7);color:#38332a;text-shadow:none;border:1px solid #857c61;border-bottom-width:5px;border-radius:7px;box-shadow:inset 0 1px 0 #fffdf2}
+.retro.up #okk [data-n="257"]{background:linear-gradient(#c9c3b2,#b1aa97)}
+.retro.up .z.on,.retro.up #tl button:active,.retro.up #tr button:active,.retro.up #nav button.on,.retro.up #okk button.on{background:#c4ba9d;border-bottom-width:1px;border-top-width:5px;border-top-color:#a1977a;box-shadow:none}
+.retro:not(.up) .z{background:#0000001f;border:1px solid #ffffff38;transition:opacity .4s}.retro:not(.up) .z.on{background:#ffffff24;border-color:#ffffff80}.retro:not(.up).drive .z{opacity:.4}
+.retro:not(.up) #tl button,.retro:not(.up) #tr button{background:#141a19a6;border:1px solid #ffffff26}.retro:not(.up) #nav button,.retro:not(.up) #okk button{background:#141a19cc;border:1px solid #ffffff40}
+.retro.up.drive #tl button,.retro.up.drive #tr button{opacity:1!important}
+#start{position:absolute;inset:0;overflow:auto;touch-action:pan-y;display:flex;background:#1d5c46;padding:calc(16px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left))}
+#start>div{margin:auto 0;width:min(620px,100%)}
+h1{font-size:38px;line-height:1.05;margin:0 0 6px}
+p{margin:0 0 12px;max-width:60ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.pick,#again{background:var(--hot);color:#14201d;font-weight:700;font-size:20px;padding:10px 22px;display:inline-block;position:relative}
+.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:6px;border:0;padding:0 10px;background:#0f3a2c;color:#fff}
+fieldset{border:0;padding:0;margin:10px 0;display:flex;flex-wrap:wrap;gap:6px}legend{padding:0;margin-bottom:4px;font-weight:600}
+fieldset label{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 12px;background:#0f3a2c;border-radius:6px;cursor:pointer}fieldset input{width:20px;height:20px;margin:0;accent-color:var(--hot)}
+#st{min-height:1.4em;font-weight:600}
+small{font-size:13px;opacity:.85}a{color:#fff}
+#note{position:absolute;left:50%;top:14%;transform:translateX(-50%);width:min(440px,60%);background:#fff;color:#14201d;border-radius:8px;padding:12px 16px;z-index:3;pointer-events:none}
+#info{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);font-size:13px;opacity:.7;pointer-events:none;font-variant-numeric:tabular-nums}
+</style></head><body>
+<div id="stage">
+<div id="ram"><span>TVÅ TUMMAR 486</span><i></i></div><div id="tb"></div><canvas id="scr" width="640" height="480" aria-label="Spelbild"></canvas>
+
+<div class="side" id="L"><div class="z" id="zg">Gas</div><div class="z" id="zb">Broms</div></div>
+<div class="side" id="R"><div class="z" id="zl">←</div><div class="z" id="zr">→</div></div>
+<div class="top" id="tl"><button data-k="256">Esc</button><button data-k="257">Enter</button><button data-k="80">P</button><button data-k="32">Space</button></div>
+<div class="top" id="tr" style="justify-content:flex-end"><button id="more">F1–9</button><button id="sv">Spara</button><button data-k="81">Q depå</button><button id="turn">Vrid</button></div>
+<div id="nav"><button data-n="265" style="grid-area:1/2" aria-label="Upp">↑</button><button data-n="263" style="grid-area:2/1" aria-label="Vänster">←</button><button data-n="262" style="grid-area:2/3" aria-label="Höger">→</button><button data-n="264" style="grid-area:3/2" aria-label="Ner">↓</button></div>
+<div id="okk"><button data-n="257">Enter</button><button data-n="256">Esc</button></div>
+<div id="fk" class="top" hidden style="background:#101614ee;padding:8px;border-radius:8px;z-index:2;left:20%;right:20%"></div>
+<div id="info"></div>
+<div id="note" role="status" hidden></div>
+<div id="start"><div>
+<h1>Två tummar 486</h1>
+<p>Kör ditt eget DOS-spel med två tummar. Välj din GP2-zip en gång, sedan finns den kvar i telefonen. Den laddas aldrig upp.</p>
+<p id="off" role="status"></p>
+<div class="row"><label class="pick">Välj zip<input id="file" type="file" accept=".zip,application/zip"></label><button id="again" hidden>Kör senaste</button>
+<label for="cyc">Processor</label><select id="cyc"><option value="max">Så snabb det går</option><option value="40000">Låg (40 000)</option><option value="80000">Medel (80 000)</option><option value="150000">Hög (150 000)</option></select>
+<label for="asp">Bild</label><select id="asp"><option value="4:3">4:3 som originalet</option><option value="16:10">Bredare 16:10</option></select>
+<select id="gfx" hidden><option value="mid">Lagom: SVGA, 21 b/s</option><option value="max">Finast: SVGA, 25 b/s</option><option value="vga">Lättast: VGA, 21 b/s</option><option value="own">Som jag sparat i spelet</option></select>
+<label for="stil">Stil</label><select id="stil"><option value="r">Gammal dator</option><option value="v">Vanlig</option></select>
+<label for="hold">Telefonen</label><select id="hold"><option value="l">Liggande</option><option value="s">Stående</option></select></div>
+<div class="row"><button id="ut" type="button">Hämta ut sparfil</button><label class="pick" style="font-size:16px;font-weight:600;padding:9px 14px;background:var(--panel);color:#fff">Läs in sparfil<input id="inn" type="file" accept=".zip,application/zip"></label></div>
+<fieldset id="aid"><legend>Hjälpmedel vid start</legend></fieldset>
+<p id="st" role="status"></p>
+<p>Vänster tumme är A och Z, höger är komma och punkt. Tryck på bilden för att klicka i spelets menyer.</p>
+<small>Emulator: <a href="https://github.com/js-dos/emulators">js-dos emulators</a> 8.5.3, byggd på DOSBox, <a href="LICENSE.txt">GPL-2.0</a>. Ändringarna finns i wdosbox.js. Inget spel följer med.</small>
+</div></div>
+</div>
+<script src="emulators.js"></script>
+<script>{
+const $=i=>document.getElementById(i),say=t=>$('st').textContent=t,cv=$('scr'),cx=cv.getContext('2d',{alpha:false});
+emulators.pathPrefix=new URL('.',location.href).href.replace(/[^/]*$/,'');
+let wk=null;window.Worker=class extends window.Worker{constructor(...a){super(...a);wk=this;this.addEventListener('message',e=>{const d=e.data;if(!d||!/^g3-/.test(d.name))return;e.stopImmediatePropagation();if(d.name==='g3-lim'){window.__lim=d.at;return}if(d.name==='g3-load'){window.__load=d.v;return}})}};
+let ci=null,W=1,H=1,rot=false,frames=0,img=null,name='';
+/* ---------- Layout: 4:3-bild i mitten, tummarna på sidorna. Stående telefon ritas på tvären ---------- */
+let asp='4:3';try{asp=localStorage.getItem('tt486-bild2')||asp}catch(e){}if(![...$('asp').options].some(o=>o.value===asp))asp='4:3';$('asp').value=asp;
+let hold='l';try{hold=localStorage.getItem('tt486-hold')==='s'?'s':'l'}catch(e){}$('hold').value=hold;
+let retro=true;try{retro=localStorage.getItem('tt486-knappar')!=='v'}catch(e){}$('stil').value=retro?'r':'v';$('stil').onchange=()=>{retro=$('stil').value==='r';try{localStorage.setItem('tt486-knappar',$('stil').value)}catch(e){}size()};
+const sond=document.createElement('div');sond.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.append(sond);let OY=0;const kant=()=>{const c=getComputedStyle(sond);return['Top','Right','Bottom','Left'].map(k=>window.__kant?window.__kant[k]:parseFloat(c['padding'+k])||0)};
+const size=()=>{const A=asp.split(':').reduce((a,b)=>a/b);const w=innerWidth,h=innerHeight;const up=h>w&&hold==='s';rot=h>w&&!up&&matchMedia('(pointer:coarse)').matches;const[kt,kr,kb,kl]=kant();OY=up?kt:0;W=rot?h:w;H=rot?w:up?h-kt-Math.max(0,kb-12):h;const inn=v=>v>0?Math.max(12,v-20):0,PL=up?0:inn(rot?kt:kl),PR=up?0:inn(rot?kb:kr),PB=up?0:(rot?kl:kb)>0?8:0;
+ const s=$('stage').style;s.width=W+'px';s.height=H+'px';s.top=OY+'px';s.transform=rot?`translateX(${w}px) rotate(90deg)`:'none';
+ const rm=retro&&up,mt=rm?16:0;$('stage').classList.toggle('retro',retro);$('stage').classList.toggle('up',up);const pw=up?Math.min(rm?W-36:W,H*.45*A):Math.min(W,H*A),ph=pw/A,m=(W-pw)/2;Object.assign(cv.style,{width:pw+'px',height:ph+'px',left:m+'px',top:(up?mt:(H-ph)/2)+'px'});if(rm){Object.assign($('ram').style,{left:m-18+'px',top:'0',width:pw+36+'px',height:ph+16+40+'px'});$('tb').style.top=ph+16+40+6+'px'}
+ const sw=up?W/2:Math.max(m,W*.215);const ty=up?ph+(rm?62:0):0;// Svängen är bredare än pedalerna, och vänsterpilen tar dessutom emot tummen en bit in över bilden (osynligt, inte högst upp)
+ const sl=up?W*.44:sw,sr=up?W*.56:Math.max(m,W*.255),ex=up?0:W*.09;
+ $('L').style.cssText=`left:0;top:${ty}px;width:${sl}px`;$('R').style.cssText=`right:0;top:${ty}px;width:${sr+ex}px;clip-path:polygon(${ex}px 0,100% 0,100% 100%,0 100%,0 32%,${ex}px 32%)`;$('tl').style.top=$('tr').style.top=ty+8+'px';
+ const fk=$('fk').style;fk.top=ty+8+(up?98:0)+'px';fk.left=fk.right=up?'6px':'20%';$('info').hidden=up;$('turn').hidden=!(h>w);
+ $('tl').style.right='auto';$('tl').style.width=$('tr').style.width=(up?sw-9:Math.min(190,Math.max(80,sw-12-Math.max(PL,PR))))+'px';$('tl').style.left=6+PL+'px';$('tr').style.right=6+PR+'px';for(const[e,k,v]of[['nav','left',PL],['okk','right',PR]]){$(e).style[k]=6+v+'px';$(e).style.bottom=8+PB+'px'}$('tr').style.left='auto';
+ const g=6,Z=Math.min(H-ty-8-49*2-12,380),zh=up?(Z-4)/2-3:Math.min(H*.3,130),zw=sl-g*2,rw=sr-g*2,p=(e,l,b,w,hh)=>$(e).style.cssText=`left:${l}px;bottom:${b}px;width:${w}px;height:${hh}px;border-radius:12px`;
+ p('zg',g+PL,g+PB+zh+4,zw-PL,zh);p('zb',g+PL,g+PB,zw-PL,zh);const sh=up?Math.min(zh*1.6,zh*2+4-50):Math.min(zh*1.2,H-118);const rq=rw-PR;p('zl',ex+g,g+PB,rq/2-2,sh);p('zr',ex+g+rq/2+2,g+PB,rq/2-2,sh);L.zh=zh+PB;L.sr=sr+PR};
+// I menyer och laddning får emulatorn köra fritt, på banan bara så mycket som spelet behöver (det sparar värme)
+let snal=false;
+var fart=window.__fart=n=>wk&&wk.postMessage({name:'g3-cyc',n});
+setInterval(()=>{if(ci&&cv.width===320!==snal&&$('cyc').value==='max'){snal=!snal;fart(snal?130000:1987654)}},300);
+const L={};addEventListener('resize',size);size();const setHold=v=>{hold=v;$('hold').value=v;try{localStorage.setItem('tt486-hold',v)}catch(e){}ptr.clear();upd();size()};$('hold').onchange=()=>setHold($('hold').value);$('turn').onclick=()=>{setHold(hold==='s'?'l':'s');$('turn').blur()};
+$('asp').onchange=()=>{asp=$('asp').value;try{localStorage.setItem('tt486-bild2',asp)}catch(e){}size()};
+const pos=e=>rot?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY-OY];
+/* ---------- Tangenter: räkna tryck så att tumme och tangentbord inte släpper varandra ---------- */
+const K={gas:65,brk:90,l:44,r:46},down={};
+const key=(c,on)=>{if(!!down[c]===on)return;down[c]=on;ci&&ci.sendKeyEvent(c,on)};
+const ptr=new Map();
+/* Körläge: håller man en zon en stund döljs övriga knappar. De visas igen vid tryck på bilden eller när zonerna varit släppta i 4 s */
+let ht=0,wt=0;const show=()=>{$('stage').classList.remove('drive');clearTimeout(ht);ht=0};
+const drive=()=>{if(ptr.size){clearTimeout(wt);wt=0;if(!ht)ht=setTimeout(()=>{$('stage').classList.add('drive');$('fk').hidden=true},700)}else{if(!$('stage').classList.contains('drive')){clearTimeout(ht);ht=0}if(!wt)wt=setTimeout(()=>{wt=0;show()},4000)}};
+const upd=()=>{drive();const a={};for(const p of ptr.values()){if(p.s==='L')a[p.y<H-6-L.zh-2?'gas':'brk']=1;else a[p.x<W-L.sr/2?'l':'r']=1}
+ for(const k in K){key(K[k],!!a[k]);$({gas:'zg',brk:'zb',l:'zl',r:'zr'}[k]).classList.toggle('on',!!a[k])}};
+for(const s of['L','R']){const e=$(s);
+ e.addEventListener('pointerdown',v=>{v.preventDefault();wake();try{e.setPointerCapture(v.pointerId)}catch(_){}const p=pos(v);ptr.set(v.pointerId,{s,x:p[0],y:p[1],x0:p[0],y0:p[1],t:Date.now()});upd()});
+ e.addEventListener('pointermove',v=>{const q=ptr.get(v.pointerId);if(q){[q.x,q.y]=pos(v);upd()}});
+ for(const n of['pointerup','pointercancel','lostpointercapture'])e.addEventListener(n,v=>{const q=ptr.get(v.pointerId);if(!q)return;ptr.delete(v.pointerId);upd();
+  // Zonerna går in över bilden: ett kort, stilla tryck där är också ett klick i spelets menyer
+  const l=parseFloat(cv.style.left),w=parseFloat(cv.style.width);if(n==='pointerup'&&Date.now()-q.t<260&&Math.hypot(q.x-q.x0,q.y-q.y0)<12&&q.x>l&&q.x<l+w&&q.y<parseFloat(cv.style.top)+parseFloat(cv.style.height)){mouse(v);setTimeout(()=>btn(0,true),110);setTimeout(()=>btn(0,false),230)}});
+ e.addEventListener('touchstart',v=>v.preventDefault(),{passive:false})}
+const codes={Escape:256,Enter:257,Tab:258,Backspace:259,Insert:260,Delete:261,ArrowRight:262,ArrowLeft:263,ArrowDown:264,ArrowUp:265,PageUp:266,PageDown:267,Home:268,End:269,Space:32,Comma:44,Period:46,Minus:45,Slash:47,Semicolon:59,Equal:61,ShiftLeft:340,ControlLeft:341,AltLeft:342,ShiftRight:344,ControlRight:345,NumpadEnter:335};
+const code=c=>/^Key[A-Z]$/.test(c)?c.charCodeAt(3):/^Digit\d$/.test(c)?c.charCodeAt(5):/^F\d+$/.test(c)?289+ +c.slice(1):codes[c];
+for(const[n,on]of[['keydown',true],['keyup',false]])addEventListener(n,e=>{const c=ci&&!e.metaKey&&code(e.code);if(c){e.preventDefault();wake();if(!e.repeat)key(c,on)}});
+addEventListener('blur',()=>{ptr.clear();for(const c in down)key(+c,false)});
+const tap=c=>{key(c,true);setTimeout(()=>key(c,false),90)};
+for(const b of document.querySelectorAll('[data-k]')){const c=+b.dataset.k;let t=0;b.onpointerdown=e=>{e.preventDefault();wake();if(c===80)show();try{b.setPointerCapture(e.pointerId)}catch(_){}t=Date.now();key(c,true)};b.onpointerup=b.onpointercancel=()=>setTimeout(()=>key(c,false),Math.max(0,120-Date.now()+t))}
+/* ---------- Menyer (640 bred bild): styrkors, Enter och Esc i stället för pedaler och sväng ---------- */
+for(const b of document.querySelectorAll('[data-n]')){const c=+b.dataset.n;let t=0;const stop=()=>{clearTimeout(t);t=0;b.classList.remove('on')},go=w=>{tap(c);if(c>261)t=setTimeout(()=>go(150),w)};
+ b.addEventListener('pointerdown',e=>{e.preventDefault();wake();stop();b.classList.add('on');go(420)});for(const n of['pointerup','pointercancel','pointerleave'])b.addEventListener(n,stop);b.addEventListener('touchstart',e=>e.preventDefault(),{passive:false})}
+let meny=false;setInterval(()=>{const m=!!ci&&cv.width!==320;if(m===meny)return;meny=m;ptr.clear();upd();show();$('stage').classList.toggle('meny',m)},200);
+$('fk').innerHTML=[...Array(9)].map((_,i)=>`<button data-f="${290+i}">F${i+1}</button>`).join('')+[['←',263],['→',262],['↑',265],['↓',264]].map(([t,c])=>`<button data-f="${c}">${t}</button>`).join('');
+$('fk').onclick=e=>{const c=e.target.dataset.f;if(c)tap(+c)};$('more').onclick=()=>{$('fk').hidden=!$('fk').hidden;$('more').blur()};
+/* ---------- Mus: bilden är pekplatta med absolut läge ---------- */
+// Emulatorn nollställer rörelseräknaren vid varje händelse, så spelets pekare hamnar på BASE + den senast skickade rörelsen.
+const BASE=[480,360];let mq=null,mt=0;
+const flush=()=>{mt=0;if(mq&&ci){ci.sendMouseRelativeMotion(mq[0]||.01,mq[1]||.01);mq=null;mt=setTimeout(flush,45)}};
+// Klick: läget och knappen i samma svep, kön läses bakifrån så att knappen får med sig läget
+let lp=[.01,.01];const btn=(b,on)=>{if(!ci)return;ci.sendMouseRelativeMotion(lp[0],lp[1]);ci.sendMouseButton(b,on)};
+const mouse=e=>{const p=pos(e),x=(p[0]-parseFloat(cv.style.left))/parseFloat(cv.style.width),y=(p[1]-parseFloat(cv.style.top))/parseFloat(cv.style.height);
+ mq=[Math.round(Math.min(1,Math.max(0,x))*639)-BASE[0],Math.round(Math.min(1,Math.max(0,y))*479)-BASE[1]];lp=[mq[0]||.01,mq[1]||.01];if(!mt)flush()};
+cv.addEventListener('pointerdown',e=>{e.preventDefault();wake();show();$('fk').hidden=true;mouse(e);const b=e.button===2?1:0;setTimeout(()=>btn(b,true),e.pointerType==='mouse'?60:130)});
+cv.addEventListener('pointermove',mouse);cv.addEventListener('pointerup',e=>{const b=e.button===2?1:0;setTimeout(()=>btn(b,false),e.pointerType==='mouse'?130:240)});
+cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});addEventListener('contextmenu',e=>e.preventDefault());
+/* ---------- Ljud ---------- */
+let ac=null,feed=null,stat=null;
+const ljud=()=>!ac?', inget ljud':ac.state!=='running'?', ljud: '+ac.state:stat?', ljud '+Math.round(stat.fill*1000)+' ms/'+stat.under+' avbrott':'';
+const wake=()=>{if(ac&&ac.state!=='running')ac.resume().catch(()=>{})};
+// Kontexten skapas direkt vid trycket (krav på iPhone), kopplingen när emulatorns samplingsfrekvens är känd
+const audio=()=>{try{ac=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});wake()}catch(e){}};
+const plug=async rate=>{if(!ac)return;const src=new URL('audio.js',emulators.pathPrefix).href;
+ try{await ac.audioWorklet.addModule(src);const n=new AudioWorkletNode(ac,'ring',{numberOfInputs:0,outputChannelCount:[1],processorOptions:{rate}});n.port.onmessage=e=>stat=e.data;n.connect(ac.destination);feed=a=>n.port.postMessage(a);ac._n=n}
+ catch(_){try{if(!window.Ring)await new Promise((ok,no)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=no;document.head.append(t)});
+  const r=new Ring(rate,ac.sampleRate),n=ac.createScriptProcessor(1024,0,1);n.onaudioprocess=e=>r.pull(e.outputBuffer.getChannelData(0));n.connect(ac.destination);feed=a=>r.push(a);stat=r.s;ac._n=n}catch(e){}}};
+/* ---------- Minne i den här webbläsaren: zip och sparfiler ---------- */
+const db=(mode,f)=>new Promise((ok,no)=>{const r=indexedDB.open('dos2t',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction('f',mode),v=f(t.objectStore('f'));t.oncomplete=()=>{ok(v.result);r.result.close()};t.onerror=t.onabort=()=>no(t.error)}});
+const get=k=>db('readonly',s=>s.get(k)).catch(()=>null),put=(k,v)=>db('readwrite',s=>s.put(v,k));
+/* ---------- Zip: hitta spelets EXE och dess mapp i katalogen ---------- */
+const scan=z=>{const d=new DataView(z.buffer,z.byteOffset,z.byteLength);let e=z.length-22;while(e>=0&&d.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error('Det är ingen giltig zip.');
+ let n=d.getUint16(e+10,true),p=d.getUint32(e+16,true);const out=[];while(n--&&p+46<=z.length&&d.getUint32(p,true)===0x02014b50){const l=d.getUint16(p+28,true);out.push(new TextDecoder().decode(z.subarray(p+46,p+46+l)));p+=46+l+d.getUint16(p+30,true)+d.getUint16(p+32,true)}return out};
+/* ---------- Hjälpmedel: en bit per F1–F7 i spelets sparfil, sedan två 16-bitars kontrollsummor sist i filen ---------- */
+const AID=0x193a,NAMES=['Autobroms','Automatväxel','Rätar upp snurr','Oförstörbar','Ideallinje','Växeltips','Antispinn'];
+let aid=0b1011010;try{const v=localStorage.getItem('tt486-aid');if(v!==null)aid=+v&127}catch(e){}
+$('aid').insertAdjacentHTML('beforeend',NAMES.map((n,i)=>`<label for="a${i}"><input type="checkbox" id="a${i}">F${i+1} ${n}</label>`).join(''));
+const showAid=()=>NAMES.forEach((_,i)=>$('a'+i).checked=!!(aid>>i&1)),keepAid=()=>{try{localStorage.setItem('tt486-aid',aid)}catch(e){}};showAid();
+$('aid').onchange=()=>{aid=NAMES.reduce((m,_,i)=>m|($('a'+i).checked?1<<i:0),0);keepAid()};
+/* Grafik i samma sparfil: ett block per upplösning (texturer, speglar, vad som ritas i speglar, bildtakt som 256/n, föremål) och ett aktivt block.
+   Lagom = SVGA med slät himmel och väg, kanter, gräs, bilar och rök i speglarna utan texturer. Himmelstexturen kostar ungefär lika mycket som att gå från 17 till 21 bilder/s. */
+const SV=[0x3c,0xff,0x1f,1],PL=[0x0c,7,0x1f,0,0x18,0,0,0],GFX={mid:{at:0x18ac,tex:[...SV,0x1c],mir:[0,0,0,0,0],plot:PL,n:12,hi:255},max:{at:0x18ac,tex:[...SV,0x1e],plot:Array(8).fill(255),n:10,hi:255},vga:{at:0x188c,tex:[255,255,255,255,0x1e],plot:Array(8).fill(255),n:12,hi:0}};
+let gfx='vga';
+const setGfx=()=>{};
+const gfxBytes=g=>{const m=new Map();for(const b of[g.at,0x190c]){g.tex.forEach((v,i)=>{m.set(b+i,v);m.set(b+8+i,g.mir?g.mir[i]:v)});if(b!==0x190c)m.set(b+29,g.mir?0:255);g.plot.forEach((v,i)=>m.set(b+16+i,v));m.set(b+24,g.n);m.set(b+28,3)}m.set(0x1934,g.hi);m.set(0x1952,g.n);return m};
+const patch=f=>{if(f.length!==15946)return null;const n=f.length-4,o=f.slice(),sum=()=>{let a=0,b=0;for(let i=0;i<n;i++){a=a+o[i]&65535;b=((b<<3|b>>>13)+o[i])&65535}return[a&255,a>>8,b&255,b>>8]};
+ if(sum().some((v,i)=>v!==o[n+i]))return null;o[AID]=o[AID]&128|aid;if(GFX[gfx])for(const[i,v]of gfxBytes(GFX[gfx]))o[i]=v;o.set(sum(),n);return o};
+async function unzip(z,re){const d=new DataView(z.buffer,z.byteOffset,z.byteLength);let e=z.length-22;while(e>=0&&d.getUint32(e,true)!==0x06054b50)e--;if(e<0)return null;
+ let n=d.getUint16(e+10,true),p=d.getUint32(e+16,true);while(n--&&d.getUint32(p,true)===0x02014b50){const l=d.getUint16(p+28,true),name=new TextDecoder().decode(z.subarray(p+46,p+46+l));
+  if(re.test(name)){const m=d.getUint16(p+10,true),c=d.getUint32(p+20,true),h=d.getUint32(p+42,true),q=h+30+d.getUint16(h+26,true)+d.getUint16(h+28,true),b=z.slice(q,q+c);
+   return{path:name,contents:m?new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()):b}}
+  p+=46+l+d.getUint16(p+30,true)+d.getUint16(p+32,true)}return null}
+// Minsta möjliga okomprimerade zip med en fil: emulatorn packar upp lagren i tur och ordning, så det sista vinner
+const CRC=Uint32Array.from({length:256},(_,n)=>{for(let i=0;i<8;i++)n=n>>>1^(n&1?0xEDB88320:0);return n});
+const pack=({path,contents:c})=>{const n=new TextEncoder().encode(path);let k=~0;for(let i=0;i<c.length;i++)k=k>>>8^CRC[(k^c[i])&255];k=~k>>>0;
+ const u=(...a)=>a.flatMap(([v,b])=>Array.from({length:b},(_,i)=>v>>>8*i&255)),m=[[20,2],[0,2],[0,2],[0,2],[0x5c21,2],[k,4],[c.length,4],[c.length,4],[n.length,2],[0,2]];
+ const h=[...u([0x04034b50,4],...m),...n],d=[...u([0x02014b50,4],[20,2],...m,[0,2],[0,2],[0,2],[0,4],[0,4]),...n],e=u([0x06054b50,4],[0,2],[0,2],[1,2],[1,2],[d.length,4],[h.length+c.length,4],[0,2]);
+ const o=new Uint8Array(h.length+c.length+d.length+e.length);o.set(h);o.set(c,h.length);o.set(d,h.length+c.length);o.set(e,h.length+c.length+d.length);return o};
+/* ---------- Bredare synfält: spelets vågräta projektionskonstant (1.0b) skalas så att en utdragen bild får rätt proportioner.
+   Var konstanten finns är dokumenterat av projektet gp2forArm: github.com/gurkvatten/gp2forArm ---------- */
+// Tio skärmlägen à 0x90 byte plus det aktiva; vågrät konstant på +0x64 och +0x6c
+const widen=(f,a)=>{const v=new DataView(f.buffer,f.byteOffset,f.byteLength),T0=0x12d334;if(f.length!==5702937)return null;
+ for(let k=0;k<11;k++)for(const o of[0x64,0x6c]){const p=T0+k*0x90+o,x=v.getUint32(p,true);if(x<4096||x>300000)return null;v.setUint32(p,Math.round(x*(4/3)/a),true)}return f};
+async function run(z,saved){
+ const all=scan(z),exe=all.find(f=>/(^|\/)gp2\.exe$/i.test(f));if(!exe)throw Error('Hittar ingen GP2.EXE i zippen. Det måste vara DOS-versionens mapp.');
+ const dir=exe.split('/').slice(0,-1);
+ const conf=`[sdl]\nautolock=false\n[dosbox]\nmachine=svga_s3\nmemsize=32\n[cpu]\ncore=auto\ncputype=auto\ncycles=${$('cyc').value==='max'?'max limit 1987654':$('cyc').value}\n[mixer]\nrate=44100\nprebuffer=1\n[sblaster]\nsbtype=sb16\nsbbase=220\nirq=7\ndma=1\nhdma=5\n[speaker]\npcspeaker=false\n[joystick]\njoysticktype=none\n[autoexec]\nmount c .\nc:\n${dir.map(d=>'cd '+d+'\n').join('')}if not exist gpsaves\\nul md gpsaves\nif not exist c:\\gpsaves\\nul md c:\\gpsaves\n:igen\ngp2.exe\necho DOS2T-KLAR\ngoto igen\n`;
+ say('Startar emulatorn …');audio();
+ const init=[z];if(saved)init.push(saved);
+ const RE=/(^|\/)f1gstate\.sav$/i;let st=null;try{st=saved&&await unzip(saved,RE)||await unzip(z,RE);const f=st&&patch(st.contents);st=f&&{path:st.path,contents:f}}catch(e){st=null}
+ if(st)init.push(pack(st));
+ window.__aid=!!st;
+ try{const x=await unzip(z,/(^|\/)gp2\.exe$/i),f=x&&widen(x.contents,asp.split(':').reduce((a,b)=>a/b));window.__wide=!!f;if(f)init.push(pack({path:x.path,contents:f}))}catch(e){}init.push({dosboxConf:conf,jsdosConf:{version:'8'}});
+ ci=await emulators.dosboxWorker(init,{onExtractProgress:(i,f,a,b)=>b&&say('Packar upp '+Math.round(a/b*100)+' %')});
+ await plug(ci.soundFrequency()||44100);const ev=ci.events();
+ const fs=(w,h)=>{if(w&&h){cv.width=w;cv.height=h;img=cx.createImageData(w,h);img.data.fill(255)}};fs(ci.width(),ci.height());ev.onFrameSize(fs);
+ ev.onFrame((rgb,rgba)=>{const s=rgb||rgba,n=rgb?3:4;if(!s||!img)return;frames++;const d=img.data;for(let i=0,j=0;j<d.length;i+=n,j+=4){d[j]=s[i];d[j+1]=s[i+1];d[j+2]=s[i+2]}cx.putImageData(img,0,0)});
+ // Spelet skriver inställningar till disk först när det avslutas: spara då, och slingan i autoexec startar det igen
+ let out='';ev.onStdout(m=>{out=(out+m).slice(-200);if(/^DOS2T-KLAR|[\r\n]DOS2T-KLAR|DOS2T-KLAR\s*$/.test(out)){out='';store(true);if(st)ci.fsReadFile(st.path).then(b=>{aid=b[AID]&127;keepAid();showAid();if(GFX[gfx]&&[...gfxBytes(GFX[gfx])].some(([i,v])=>b[i]!==v))setGfx('own')}).catch(()=>{})}});
+ ev.onSoundPush(s=>{if(feed&&ac.state==='running')feed(s)});
+ $('start').hidden=true;size();setInterval(()=>{$('info').textContent=frames+' b/s, processor '+(window.__load??'–')+' %'+ljud();window.__fps=frames;frames=0},1000)}
+const go=async(z,saved)=>{try{await run(z,saved)}catch(e){say(e&&e.message||'Kunde inte starta: '+e);console.error(e)}};
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;say('Läser '+f.name+' …');const z=new Uint8Array(await f.arrayBuffer());const nm=await get('name'),same=!nm||nm===f.name+f.size;put('zip',z).then(()=>put('name',f.name+f.size)).catch(()=>{});go(z.slice(),same?await get('save'):null)};
+$('again').onclick=async()=>{say('Läser …');const z=await get('zip');z?go(z,await get('save')):say('Zippen finns inte kvar här. Välj den igen.')};
+// Sparfilen (lopp, inställningar) kan flyttas mellan telefoner och webbadresser
+$('ut').onclick=async()=>{const s=await get('save');if(!s){say('Det finns inget sparat än.');return}const f=new File([s],'tva-tummar-sparfil.zip',{type:'application/zip'});try{if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)};
+$('inn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const b=new Uint8Array(await f.arrayBuffer());if(b[0]!==80||b[1]!==75){say('Det där är ingen sparfil.');return}if(scan(b).some(n=>/(^|\/)f1ct01\.dat$/i.test(n))){say('Det där är spelet. Välj det med Välj zip i stället.');return}if(await get('save')&&!confirm('Ersätta det som redan är sparat här?'))return;await put('save',b);say('Sparfilen är inläst. Tryck Kör senaste.')};
+// Offline: allt utom spelet hämtas en gång och ligger sedan i telefonen
+navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{});
+if('serviceWorker'in navigator){const klar=()=>{$('off').textContent='Redo att köra utan nät.'};$('off').textContent='Hämtar för offline …';navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(klar).catch(()=>{$('off').textContent='Offline fungerar inte i den här webbläsaren.'})}
+get('name').then(n=>{$('again').hidden=!n});
+let nt=0;const note=(t,ms=2500)=>{const n=$('note');n.textContent=t;n.hidden=false;clearTimeout(nt);nt=setTimeout(()=>n.hidden=true,ms)};
+const store=async loud=>{if(!ci)return;try{const s=await ci.persist(true);if(s)await put('save',s);if(loud)note('Sparat i den här webbläsaren.')}catch(e){if(loud)note('Det gick inte att spara här. Webbläsaren kan vara i privat läge.')}};
+// Sparade lopp hamnar i GPSAVES. När en fil där ändras sparas den direkt i webbläsaren, men aldrig mitt under körning
+let sig=null,busy=false;const look=async()=>{if(!ci||busy||document.hidden||document.querySelector('.drive'))return;busy=true;try{
+ const fs=[],walk=(n,p)=>(n.nodes||[]).forEach(x=>x.nodes?walk(x,p+x.name+'/'):/(^|\/)gpsaves\/$/i.test(p)&&fs.push(p+x.name));walk(await ci.fsTree(),'');
+ let h=0;for(const f of fs){const b=await ci.fsReadFile(f);h=h*31+b.length|0;for(let i=0;i<b.length;i++)h=h*31+b[i]|0}
+ if(sig!==null&&h!==sig){await store(false);note('Loppet är sparat i den här webbläsaren.',4000)}sig=h}catch(e){}busy=false};setInterval(look,3000);
+$('sv').onclick=()=>{store(false);note('Spara ett lopp: tryck på Esc under körning, välj Save Game, gå till OK och tryck Enter (Cancel är förvald). Du behöver inte skriva något namn. Hämta det sedan med Load Game. Hjälpmedel och inställningar: Main Menu, Exit from Game, Save changes på Yes.',11000);$('sv').blur()};
+document.addEventListener('visibilitychange',()=>{if(!ci)return;if(document.hidden){ptr.clear();upd();ci.pause();ac&&ac.suspend()}else{ci.resume();wake()}});
+window.__d={get ci(){return ci},key,get q(){return stat},get ac(){return ac}};
+}</script></body></html>
