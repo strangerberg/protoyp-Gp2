@@ -19,7 +19,7 @@ button:focus-visible,.pick:focus-within{outline:3px solid var(--hot);outline-off
 .top{position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:6px}
 #tl,#tr{display:grid;grid-template-columns:1fr 1fr;gap:5px}#tl button,#tr button{background:#26302ecc;padding:4px 1px;font-size:14px;min-width:0}
 .z{font-size:clamp(14px,2vmax,19px)}#zl,#zr{font-size:30px}
-#tl,#tr{pointer-events:none}#tl button,#tr button{pointer-events:auto;transition:opacity .25s}#info{transition:opacity .25s}.drive #tl button:not([data-k="80"]),.drive #tr button,.drive #info{opacity:0;pointer-events:none}
+#tl,#tr{pointer-events:none}#tl button,#tr button{pointer-events:auto;transition:opacity .25s}#info{transition:opacity .25s}.drive #tl button,.drive #tr button,.drive #info{opacity:0;pointer-events:none}
 #nav,#okk{position:absolute;bottom:8px;display:none;gap:6px;touch-action:none}#nav{left:6px;width:min(186px,42%);grid-template:repeat(3,54px)/repeat(3,1fr)}#okk{right:6px;width:min(150px,40%);grid-template:84px 54px/1fr}
 .meny #nav,.meny #okk{display:grid}.meny .side,.meny #tl,.meny #tr [data-k]{display:none!important}
 #nav button,#okk button{margin:0;min-width:0;font-size:26px;font-weight:600;background:#26302ed9;border:2px solid #ffffff50;border-radius:12px;color:#fff;touch-action:none}#okk button{font-size:20px}#nav button.on,#okk button.on{background:#5b5426;border-color:var(--hot)}
@@ -35,12 +35,14 @@ button:focus-visible,.pick:focus-within{outline:3px solid var(--hot);outline-off
 .retro:not(.up) .z{background:#0000001f;border:1px solid #ffffff38;transition:opacity .4s}.retro:not(.up) .z.on{background:#ffffff24;border-color:#ffffff80}.retro:not(.up).drive .z{opacity:.4}
 .retro:not(.up) #tl button,.retro:not(.up) #tr button{background:#141a19a6;border:1px solid #ffffff26}.retro:not(.up) #nav button,.retro:not(.up) #okk button{background:#141a19cc;border:1px solid #ffffff40}
 .retro.up.drive #tl button,.retro.up.drive #tr button{opacity:1!important}
-#start{position:absolute;inset:0;overflow:auto;touch-action:pan-y;display:flex;background:#1d5c46;padding:calc(16px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left))}
+.makro>*{pointer-events:none}.snabb{position:absolute;z-index:1;margin:0;min-width:0;font-weight:600;background:#141a19a6;border:1px solid #ffffff38;border-radius:12px;transition:opacity .4s}.snabb small{display:block;font-size:11px;font-weight:400;opacity:.7}.snabb:active{background:#ffffff40}.meny .snabb,.makro .snabb{display:none}.drive:not(.up) .snabb{opacity:.45}
+.retro.up .snabb{background:linear-gradient(#efe9d6,#d9d0b7);color:#38332a;border:1px solid #857c61;border-bottom-width:5px;border-radius:7px;box-shadow:inset 0 1px 0 #fffdf2}.retro.up .snabb:active{background:#c4ba9d;border-bottom-width:1px}
+#start{position:absolute;z-index:5;inset:0;overflow:auto;touch-action:pan-y;display:flex;background:#1d5c46;padding:calc(16px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left))}
 #start>div{margin:auto 0;width:min(620px,100%)}
 h1{font-size:38px;line-height:1.05;margin:0 0 6px}
 p{margin:0 0 12px;max-width:60ch}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
-.pick,#again{background:var(--hot);color:#14201d;font-weight:700;font-size:20px;padding:10px 22px;display:inline-block;position:relative}
+.pick,#again,#fort{background:var(--hot);color:#14201d;font-weight:700;font-size:20px;padding:10px 22px;display:inline-block;position:relative}
 .pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px}
 select{font:inherit;font-size:16px;min-height:44px;border-radius:6px;border:0;padding:0 10px;background:#0f3a2c;color:#fff}
 fieldset{border:0;padding:0;margin:10px 0;display:flex;flex-wrap:wrap;gap:6px}legend{padding:0;margin-bottom:4px;font-weight:600}
@@ -51,12 +53,13 @@ small{font-size:13px;opacity:.85}a{color:#fff}
 #info{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);font-size:13px;opacity:.7;pointer-events:none;font-variant-numeric:tabular-nums}
 </style></head><body>
 <div id="stage">
-<div id="ram"><span>TVÅ TUMMAR 486</span><i></i></div><div id="tb"></div><canvas id="scr" width="640" height="480" aria-label="Spelbild"></canvas>
+<div id="ram"><span>TVÅ TUMMAR 486</span><i></i></div><div id="tb"></div><canvas id="scr" width="640" height="480" aria-label="Spelbild"></canvas><canvas id="ck3" width="640" height="480" hidden></canvas><canvas id="ck2" width="320" height="200" hidden></canvas>
 
 <div class="side" id="L"><div class="z" id="zg">Gas</div><div class="z" id="zb">Broms</div></div>
 <div class="side" id="R"><div class="z" id="zl">←</div><div class="z" id="zr">→</div></div>
-<div class="top" id="tl"><button data-k="256">Esc</button><button data-k="257">Enter</button><button data-k="80">P</button><button data-k="32">Space</button></div>
-<div class="top" id="tr" style="justify-content:flex-end"><button id="more">F1–9</button><button id="sv">Spara</button><button data-k="81">Q depå</button><button id="turn">Vrid</button></div>
+<div class="top" id="tl"><button data-k="256">Esc</button><button data-k="32">Space</button></div>
+<div class="top" id="tr" style="justify-content:flex-end"><button id="more">F1–9</button><button id="sv">Spara</button><button id="turn">Vrid</button></div>
+<button class="snabb" id="dep" data-k="257">Depå<small>Enter</small></button><button class="snabb" id="pau" data-k="80">Paus</button>
 <div id="nav"><button data-n="265" style="grid-area:1/2" aria-label="Upp">↑</button><button data-n="263" style="grid-area:2/1" aria-label="Vänster">←</button><button data-n="262" style="grid-area:2/3" aria-label="Höger">→</button><button data-n="264" style="grid-area:3/2" aria-label="Ner">↓</button></div>
 <div id="okk"><button data-n="257">Enter</button><button data-n="256">Esc</button></div>
 <div id="fk" class="top" hidden style="background:#101614ee;padding:8px;border-radius:8px;z-index:2;left:20%;right:20%"></div>
@@ -66,10 +69,11 @@ small{font-size:13px;opacity:.85}a{color:#fff}
 <h1>Två tummar 486</h1>
 <p>Kör ditt eget DOS-spel med två tummar. Välj din GP2-zip en gång, sedan finns den kvar i telefonen. Den laddas aldrig upp.</p>
 <p id="off" role="status"></p>
-<div class="row"><label class="pick">Välj zip<input id="file" type="file" accept=".zip,application/zip"></label><button id="again" hidden>Kör senaste</button>
+<div class="row"><label class="pick">Välj zip<input id="file" type="file" accept=".zip,application/zip"></label><button id="again" hidden>Kör senaste</button><button id="fort" hidden>Fortsätt loppet</button>
 <label for="cyc">Processor</label><select id="cyc"><option value="max">Så snabb det går</option><option value="40000">Låg (40 000)</option><option value="80000">Medel (80 000)</option><option value="150000">Hög (150 000)</option></select>
 <label for="asp">Bild</label><select id="asp"><option value="4:3">4:3 som originalet</option><option value="16:10">Bredare 16:10</option></select>
 <select id="gfx" hidden><option value="mid">Lagom: SVGA, 21 b/s</option><option value="max">Finast: SVGA, 25 b/s</option><option value="vga">Lättast: VGA, 21 b/s</option><option value="own">Som jag sparat i spelet</option></select>
+<label for="skarp">Cockpit</label><select id="skarp"><option value="hi">Skarp (SVGA)</option><option value="lo">Grov (VGA)</option></select>
 <label for="stil">Stil</label><select id="stil"><option value="r">Gammal dator</option><option value="v">Vanlig</option></select>
 <label for="hold">Telefonen</label><select id="hold"><option value="l">Liggande</option><option value="s">Stående</option></select></div>
 <div class="row"><button id="ut" type="button">Hämta ut sparfil</button><label class="pick" style="font-size:16px;font-weight:600;padding:9px 14px;background:var(--panel);color:#fff">Läs in sparfil<input id="inn" type="file" accept=".zip,application/zip"></label></div>
@@ -92,14 +96,14 @@ let retro=true;try{retro=localStorage.getItem('tt486-knappar')!=='v'}catch(e){}$
 const sond=document.createElement('div');sond.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.append(sond);let OY=0;const kant=()=>{const c=getComputedStyle(sond);return['Top','Right','Bottom','Left'].map(k=>window.__kant?window.__kant[k]:parseFloat(c['padding'+k])||0)};
 const size=()=>{const A=asp.split(':').reduce((a,b)=>a/b);const w=innerWidth,h=innerHeight;const up=h>w&&hold==='s';rot=h>w&&!up&&matchMedia('(pointer:coarse)').matches;const[kt,kr,kb,kl]=kant();OY=up?kt:0;W=rot?h:w;H=rot?w:up?h-kt-Math.max(0,kb-12):h;const inn=v=>v>0?Math.max(12,v-20):0,PL=up?0:inn(rot?kt:kl),PR=up?0:inn(rot?kb:kr),PB=up?0:(rot?kl:kb)>0?8:0;
  const s=$('stage').style;s.width=W+'px';s.height=H+'px';s.top=OY+'px';s.transform=rot?`translateX(${w}px) rotate(90deg)`:'none';
- const rm=retro&&up,mt=rm?16:0;$('stage').classList.toggle('retro',retro);$('stage').classList.toggle('up',up);const pw=up?Math.min(rm?W-36:W,H*.45*A):Math.min(W,H*A),ph=pw/A,m=(W-pw)/2;Object.assign(cv.style,{width:pw+'px',height:ph+'px',left:m+'px',top:(up?mt:(H-ph)/2)+'px'});if(rm){Object.assign($('ram').style,{left:m-18+'px',top:'0',width:pw+36+'px',height:ph+16+40+'px'});$('tb').style.top=ph+16+40+6+'px'}
+ const rm=retro&&up,mt=rm?16:0;$('stage').classList.toggle('retro',retro);$('stage').classList.toggle('up',up);const pw=up?Math.min(rm?W-36:W,H*.45*A):Math.min(W,H*A),ph=pw/A,m=(W-pw)/2;for(const e of[cv,$('ck2'),$('ck3')])Object.assign(e.style,{width:pw+'px',height:ph+'px',left:m+'px',top:(up?mt:(H-ph)/2)+'px'});if(rm){Object.assign($('ram').style,{left:m-18+'px',top:'0',width:pw+36+'px',height:ph+16+40+'px'});$('tb').style.top=ph+16+40+6+'px'}
  const sw=up?W/2:Math.max(m,W*.215);const ty=up?ph+(rm?62:0):0;// Svängen är bredare än pedalerna, och vänsterpilen tar dessutom emot tummen en bit in över bilden (osynligt, inte högst upp)
  const sl=up?W*.44:sw,sr=up?W*.56:Math.max(m,W*.255),ex=up?0:W*.09;
- $('L').style.cssText=`left:0;top:${ty}px;width:${sl}px`;$('R').style.cssText=`right:0;top:${ty}px;width:${sr+ex}px;clip-path:polygon(${ex}px 0,100% 0,100% 100%,0 100%,0 32%,${ex}px 32%)`;$('tl').style.top=$('tr').style.top=ty+8+'px';
+ $('L').style.cssText=`left:0;top:${ty}px;width:${sl+ex}px;clip-path:polygon(0 0,${sl}px 0,${sl}px 32%,100% 32%,100% 100%,0 100%)`;$('R').style.cssText=`right:0;top:${ty}px;width:${sr+ex}px;clip-path:polygon(${ex}px 0,100% 0,100% 100%,0 100%,0 32%,${ex}px 32%)`;$('tl').style.top=$('tr').style.top=ty+8+'px';
  const fk=$('fk').style;fk.top=ty+8+(up?98:0)+'px';fk.left=fk.right=up?'6px':'20%';$('info').hidden=up;$('turn').hidden=!(h>w);
  $('tl').style.right='auto';$('tl').style.width=$('tr').style.width=(up?sw-9:Math.min(190,Math.max(80,sw-12-Math.max(PL,PR))))+'px';$('tl').style.left=6+PL+'px';$('tr').style.right=6+PR+'px';for(const[e,k,v]of[['nav','left',PL],['okk','right',PR]]){$(e).style[k]=6+v+'px';$(e).style.bottom=8+PB+'px'}$('tr').style.left='auto';
  const g=6,Z=Math.min(H-ty-8-49*2-12,380),zh=up?(Z-4)/2-3:Math.min(H*.3,130),zw=sl-g*2,rw=sr-g*2,p=(e,l,b,w,hh)=>$(e).style.cssText=`left:${l}px;bottom:${b}px;width:${w}px;height:${hh}px;border-radius:12px`;
- p('zg',g+PL,g+PB+zh+4,zw-PL,zh);p('zb',g+PL,g+PB,zw-PL,zh);const sh=up?Math.min(zh*1.6,zh*2+4-50):Math.min(zh*1.2,H-118);const rq=rw-PR;p('zl',ex+g,g+PB,rq/2-2,sh);p('zr',ex+g+rq/2+2,g+PB,rq/2-2,sh);L.zh=zh+PB;L.sr=sr+PR};
+ const bh=Math.round(zh*.8);p('zg',g+PL,g+PB+bh+4,zw-PL,zh*2-bh);p('zb',g+PL,g+PB,zw-PL,bh);const sh=up?Math.min(zh*1.6,zh*2+4-56):Math.min(zh*1.2,H-118);const rq=rw-PR;p('zl',ex+g,g+PB,rq/2-2,sh);p('zr',ex+g+rq/2+2,g+PB,rq/2-2,sh);{const q=(e,l)=>Object.assign($(e).style,{right:PR+g+(l?0:rq/2+2)+'px',bottom:g+PB+sh+6+'px',width:rq/2-2+'px',height:(up?50:46)+'px'});q('dep',0);q('pau',1)}L.zh=bh+PB;L.sr=sr+PR};
 // I menyer och laddning får emulatorn köra fritt, på banan bara så mycket som spelet behöver (det sparar värme)
 let snal=false;
 var fart=window.__fart=n=>wk&&wk.postMessage({name:'g3-cyc',n});
@@ -114,7 +118,7 @@ const ptr=new Map();
 /* Körläge: håller man en zon en stund döljs övriga knappar. De visas igen vid tryck på bilden eller när zonerna varit släppta i 4 s */
 let ht=0,wt=0;const show=()=>{$('stage').classList.remove('drive');clearTimeout(ht);ht=0};
 const drive=()=>{if(ptr.size){clearTimeout(wt);wt=0;if(!ht)ht=setTimeout(()=>{$('stage').classList.add('drive');$('fk').hidden=true},700)}else{if(!$('stage').classList.contains('drive')){clearTimeout(ht);ht=0}if(!wt)wt=setTimeout(()=>{wt=0;show()},4000)}};
-const upd=()=>{drive();const a={};for(const p of ptr.values()){if(p.s==='L')a[p.y<H-6-L.zh-2?'gas':'brk']=1;else a[p.x<W-L.sr/2?'l':'r']=1}
+const upd=()=>{drive();const a={};for(const p of ptr.values()){if(p.s==='L'){const d=p.y-(H-6-L.zh-2),m=Math.min(28,L.zh*.3);p.g=p.g===undefined?d<0:p.g?d<m:d<-m;a[p.g?'gas':'brk']=1}else a[p.x<W-L.sr/2?'l':'r']=1}
  for(const k in K){key(K[k],!!a[k]);$({gas:'zg',brk:'zb',l:'zl',r:'zr'}[k]).classList.toggle('on',!!a[k])}};
 for(const s of['L','R']){const e=$(s);
  e.addEventListener('pointerdown',v=>{v.preventDefault();wake();try{e.setPointerCapture(v.pointerId)}catch(_){}const p=pos(v);ptr.set(v.pointerId,{s,x:p[0],y:p[1],x0:p[0],y0:p[1],t:Date.now()});upd()});
@@ -132,8 +136,10 @@ for(const b of document.querySelectorAll('[data-k]')){const c=+b.dataset.k;let t
 /* ---------- Menyer (640 bred bild): styrkors, Enter och Esc i stället för pedaler och sväng ---------- */
 for(const b of document.querySelectorAll('[data-n]')){const c=+b.dataset.n;let t=0;const stop=()=>{clearTimeout(t);t=0;b.classList.remove('on')},go=w=>{tap(c);if(c>261)t=setTimeout(()=>go(150),w)};
  b.addEventListener('pointerdown',e=>{e.preventDefault();wake();stop();b.classList.add('on');go(420)});for(const n of['pointerup','pointercancel','pointerleave'])b.addEventListener(n,stop);b.addEventListener('touchstart',e=>e.preventDefault(),{passive:false})}
+// Spelets pekare får fel nolläge om första rörelsen är liten. En lång rörelse uppåt vänster på första skärmen ställer den rätt
+let nolla=false;setInterval(()=>{if(!ci||cv.width!==640)return;const c=titel()==='copyright';if(c&&!nolla)ci.sendMouseRelativeMotion(-440,-300);nolla=c},400);
 let meny=false;setInterval(()=>{const m=!!ci&&cv.width!==320;if(m===meny)return;meny=m;ptr.clear();upd();show();$('stage').classList.toggle('meny',m)},200);
-$('fk').innerHTML=[...Array(9)].map((_,i)=>`<button data-f="${290+i}">F${i+1}</button>`).join('')+[['←',263],['→',262],['↑',265],['↓',264]].map(([t,c])=>`<button data-f="${c}">${t}</button>`).join('');
+$('fk').innerHTML=[...Array(9)].map((_,i)=>`<button data-f="${290+i}">F${i+1}</button>`).join('')+[['←',263],['→',262],['↑',265],['↓',264],['Q: till garaget (träning)',81]].map(([t,c])=>`<button data-f="${c}">${t}</button>`).join('');
 $('fk').onclick=e=>{const c=e.target.dataset.f;if(c)tap(+c)};$('more').onclick=()=>{$('fk').hidden=!$('fk').hidden;$('more').blur()};
 /* ---------- Mus: bilden är pekplatta med absolut läge ---------- */
 // Emulatorn nollställer rörelseräknaren vid varje händelse, så spelets pekare hamnar på BASE + den senast skickade rörelsen.
@@ -192,20 +198,43 @@ const pack=({path,contents:c})=>{const n=new TextEncoder().encode(path);let k=~0
 // Tio skärmlägen à 0x90 byte plus det aktiva; vågrät konstant på +0x64 och +0x6c
 const widen=(f,a)=>{const v=new DataView(f.buffer,f.byteOffset,f.byteLength),T0=0x12d334;if(f.length!==5702937)return null;
  for(let k=0;k<11;k++)for(const o of[0x64,0x6c]){const p=T0+k*0x90+o,x=v.getUint32(p,true);if(x<4096||x>300000)return null;v.setUint32(p,Math.round(x*(4/3)/a),true)}return f};
+/* ---------- Skarp cockpit: spelet ritar i VGA, och spelets egen SVGA-bild av cockpiten läggs ovanpå ---------- */
+const Cock=(()=>{const LO=[];
+const pcx=b=>{const d=new DataView(b.buffer,b.byteOffset,b.byteLength),w=d.getUint16(8,true)+1,h=d.getUint16(10,true)+1,bp=d.getUint16(66,true),o=new Uint8Array(bp*h);let i=128,k=0;while(k<o.length){let v=b[i++],n=1;if(v>=192){n=v&63;v=b[i++]}while(n--&&k<o.length)o[k++]=v}return{w,h,bp,px:o,pal:b.slice(b.length-768)}};
+let mask=null,low=null,hi=null,lut=null,stat=null,sum='';const flood=(p,top,st)=>{const m=new Uint8Array(p.w*p.h);while(st.length){const[x,y]=st.pop();if(x<0||y<top||x>=p.w||y>=p.h||m[y*p.w+x]||!p.px[y*p.bp+x])continue;m[y*p.w+x]=1;st.push([x+1,y],[x-1,y],[x,y+1],[x,y-1])}return m};
+/* Skarp cockpit: SVGA-bilden (640 x 480) ur zippen är grund. Lagfärgerna läses av ur den levande bilden, och allt som skiljer sig från den stilla cockpiten (display, lampor, speglar) räknas som levande */
+const sharp=d=>{if(!hi||!low||!mask)return null;const V=new Map(),c=new Uint32Array(256);for(let y=0;y<200;y++)for(let x=0;x<320;x++){const i=y*320+x;if(!mask[i])continue;const v=low.px[y*low.bp+x],q=d[i*4]<<16|d[i*4+1]<<8|d[i*4+2],k=v*16777216+q;V.set(k,(V.get(k)||0)+1);c[v]++}
+ const L=new Array(256).fill(null);for(const[k,n]of V){const v=Math.floor(k/16777216);if(c[v]>2&&n>c[v]*.5)L[v]=k%16777216}const st=v=>LO[v][0]<<16|LO[v][1]<<8|LO[v][2],ch=v=>L[v]!==null&&Math.max(...[16,8,0].map(b=>Math.abs((L[v]>>b&255)-(st(v)>>b&255))))>8;
+ // Färger i en ändrad skala som inte syns i den låga bilden räknas fram ur grannarna
+ const o=new Uint32Array(256);for(let v=0;v<256;v++){if(L[v]!==null){o[v]=L[v];continue}o[v]=st(v);const b=v&~15;let a=v-1,e=v+1;while(a>=b&&L[a]===null)a--;while(e<b+16&&L[e]===null)e++;const A=a>=b&&ch(a),E=e<b+16&&ch(e);if(A&&E){const f=(v-a)/(e-a);o[v]=[16,8,0].reduce((w,t)=>w|Math.round((L[a]>>t&255)*(1-f)+(L[e]>>t&255)*f)<<t,0)}else if(A&&v-a<4)o[v]=L[a];else if(E&&e-v<4)o[v]=L[e]}
+ const key=o.join();lut=o;if(key===sum)return stat;sum=key;const cv=stat||(stat=document.createElement('canvas'));cv.width=640;cv.height=480;const x=cv.getContext('2d'),m=x.createImageData(640,480);for(let i=0;i<307200;i++)if(hi.m[i]){const q=o[hi.px[(i/640|0)*hi.bp+i%640]];m.data[i*4]=q>>16;m.data[i*4+1]=q>>8&255;m.data[i*4+2]=q&255;m.data[i*4+3]=255}x.putImageData(m,0,0);return cv};
+// Bara det levande i originalets bild; resten blir genomskinligt. Svarar hur stor del av cockpiten som stämmer med bildfilen
+const live=(d,o)=>{let n=0,k=0;for(let i=0,j=0;i<64000;i++,j+=4){if(!mask[i])continue;const q=lut[low.px[(i/320|0)*low.bp+i%320]],e=Math.max(Math.abs(d[j]-(q>>16)),Math.abs(d[j+1]-(q>>8&255)),Math.abs(d[j+2]-(q&255)))>10;n++;o[j]=d[j];o[j+1]=d[j+1];o[j+2]=d[j+2];o[j+3]=e?255:0;if(!e)k++}return k/n};
+const open=async z=>{mask=low=hi=null;sum='';const b=await unzip(z,/(^|\/)bitmaps\/cpitlow\.pcx$/i),h=await unzip(z,/(^|\/)bitmaps\/cpithi\.pcx$/i);if(!b||!h)return;const p=pcx(b.contents),q=pcx(h.contents);if(p.w!==320||p.h<200||q.w!==640||q.h!==480)return;for(let i=0;i<256;i++)LO[i]=[p.pal[i*3],p.pal[i*3+1],p.pal[i*3+2]];
+ mask=flood({w:320,h:200,bp:p.bp,px:p.px},94,[[160,120],[8,130],[311,130],[4,190],[315,190]]);low=p;q.m=flood(q,225,[[320,288],[16,312],[622,312],[8,456],[630,456]]);hi=q};
+return{open,sharp,live,get ok(){return!!hi}}})();
+let skarp=true;try{skarp=localStorage.getItem('tt486-cockpit')!=='lo'}catch(e){}$('skarp').value=skarp?'hi':'lo';$('skarp').onchange=()=>{skarp=$('skarp').value==='hi';try{localStorage.setItem('tt486-cockpit',$('skarp').value)}catch(e){}};
+// Stämmer inte cockpiten (kameror utanför bilen, toning) visas originalbilden orörd
+let lutAt=0,syns=false;const c2=$('ck2').getContext('2d'),c3=$('ck3').getContext('2d'),i2=c2.createImageData(320,200);
+const visa=v=>{if(v!==syns){syns=v;$('ck2').hidden=$('ck3').hidden=!v}};
+const cock=d=>{if(!skarp||!Cock.ok||cv.width!==320||cv.height!==200)return visa(false);const t=performance.now();if(t>lutAt){lutAt=t+(syns?5000:500);const c=Cock.sharp(d);if(c){c3.clearRect(0,0,640,480);c3.drawImage(c,0,0)}}
+ const m=Cock.live(d,i2.data);window.__cock=m;if(m<.8)lutAt=Math.min(lutAt,t+300);if(m<.6)return visa(false);c2.putImageData(i2,0,0);visa(true)};
+// Tillåtna hjälpmedel per nivå (Rookie till Ace, bit 0 = F1). F4 Odödlig, som bara gäller egna bilen, släpps fram även på Pro och Ace
+const odod=f=>{const t=0x12af14;if([0x7f,0x7e,0x7e,0x72,0x42].every((v,i)=>f[t+i]===v)){f[t+3]|=8;f[t+4]|=8;window.__odod=true}return f};
 async function run(z,saved){
  const all=scan(z),exe=all.find(f=>/(^|\/)gp2\.exe$/i.test(f));if(!exe)throw Error('Hittar ingen GP2.EXE i zippen. Det måste vara DOS-versionens mapp.');
  const dir=exe.split('/').slice(0,-1);
  const conf=`[sdl]\nautolock=false\n[dosbox]\nmachine=svga_s3\nmemsize=32\n[cpu]\ncore=auto\ncputype=auto\ncycles=${$('cyc').value==='max'?'max limit 1987654':$('cyc').value}\n[mixer]\nrate=44100\nprebuffer=1\n[sblaster]\nsbtype=sb16\nsbbase=220\nirq=7\ndma=1\nhdma=5\n[speaker]\npcspeaker=false\n[joystick]\njoysticktype=none\n[autoexec]\nmount c .\nc:\n${dir.map(d=>'cd '+d+'\n').join('')}if not exist gpsaves\\nul md gpsaves\nif not exist c:\\gpsaves\\nul md c:\\gpsaves\n:igen\ngp2.exe\necho DOS2T-KLAR\ngoto igen\n`;
- say('Startar emulatorn …');audio();
+ say('Startar emulatorn …');try{await Cock.open(z)}catch(e){console.warn(e)}audio();
  const init=[z];if(saved)init.push(saved);
  const RE=/(^|\/)f1gstate\.sav$/i;let st=null;try{st=saved&&await unzip(saved,RE)||await unzip(z,RE);const f=st&&patch(st.contents);st=f&&{path:st.path,contents:f}}catch(e){st=null}
  if(st)init.push(pack(st));
  window.__aid=!!st;
- try{const x=await unzip(z,/(^|\/)gp2\.exe$/i),f=x&&widen(x.contents,asp.split(':').reduce((a,b)=>a/b));window.__wide=!!f;if(f)init.push(pack({path:x.path,contents:f}))}catch(e){}init.push({dosboxConf:conf,jsdosConf:{version:'8'}});
+ try{const x=await unzip(z,/(^|\/)gp2\.exe$/i),f=x&&widen(x.contents,asp.split(':').reduce((a,b)=>a/b));window.__wide=!!f;if(f)init.push(pack({path:x.path,contents:odod(f)}))}catch(e){}init.push({dosboxConf:conf,jsdosConf:{version:'8'}});
  ci=await emulators.dosboxWorker(init,{onExtractProgress:(i,f,a,b)=>b&&say('Packar upp '+Math.round(a/b*100)+' %')});
  await plug(ci.soundFrequency()||44100);const ev=ci.events();
  const fs=(w,h)=>{if(w&&h){cv.width=w;cv.height=h;img=cx.createImageData(w,h);img.data.fill(255)}};fs(ci.width(),ci.height());ev.onFrameSize(fs);
- ev.onFrame((rgb,rgba)=>{const s=rgb||rgba,n=rgb?3:4;if(!s||!img)return;frames++;const d=img.data;for(let i=0,j=0;j<d.length;i+=n,j+=4){d[j]=s[i];d[j+1]=s[i+1];d[j+2]=s[i+2]}cx.putImageData(img,0,0)});
+ ev.onFrame((rgb,rgba)=>{const s=rgb||rgba,n=rgb?3:4;if(!s||!img)return;frames++;const d=img.data;for(let i=0,j=0;j<d.length;i+=n,j+=4){d[j]=s[i];d[j+1]=s[i+1];d[j+2]=s[i+2]}cx.putImageData(img,0,0);cock(d)});
  // Spelet skriver inställningar till disk först när det avslutas: spara då, och slingan i autoexec startar det igen
  let out='';ev.onStdout(m=>{out=(out+m).slice(-200);if(/^DOS2T-KLAR|[\r\n]DOS2T-KLAR|DOS2T-KLAR\s*$/.test(out)){out='';store(true);if(st)ci.fsReadFile(st.path).then(b=>{aid=b[AID]&127;keepAid();showAid();if(GFX[gfx]&&[...gfxBytes(GFX[gfx])].some(([i,v])=>b[i]!==v))setGfx('own')}).catch(()=>{})}});
  ev.onSoundPush(s=>{if(feed&&ac.state==='running')feed(s)});
@@ -219,15 +248,53 @@ $('inn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)re
 // Offline: allt utom spelet hämtas en gång och ligger sedan i telefonen
 navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{});
 if('serviceWorker'in navigator){const klar=()=>{$('off').textContent='Redo att köra utan nät.'};$('off').textContent='Hämtar för offline …';navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(klar).catch(()=>{$('off').textContent='Offline fungerar inte i den här webbläsaren.'})}
-get('name').then(n=>{$('again').hidden=!n});
+get('name').then(n=>{$('again').hidden=!n;if(n)get('lopp').then(l=>$('fort').hidden=!l)});$('fort').onclick=async()=>{await $('again').onclick();for(let i=0;i<200&&!ci;i++)await new Promise(r=>setTimeout(r,100));if(ci)fortsatt()};
 let nt=0;const note=(t,ms=2500)=>{const n=$('note');n.textContent=t;n.hidden=false;clearTimeout(nt);nt=setTimeout(()=>n.hidden=true,ms)};
-const store=async loud=>{if(!ci)return;try{const s=await ci.persist(true);if(s)await put('save',s);if(loud)note('Sparat i den här webbläsaren.')}catch(e){if(loud)note('Det gick inte att spara här. Webbläsaren kan vara i privat läge.')}};
+const store=async loud=>{if(!ci)return;try{const s=await ci.persist(true);if(!s)return false;await put('save',s);if(loud)note('Sparat i den här webbläsaren.');return true}catch(e){if(loud)note('Det gick inte att spara här. Webbläsaren kan vara i privat läge.')}};
+/* ---------- Läser av spelets menyer ---------- */
+// Texten på en menyrad görs om till ett tal: raderna ligger på olika plats i race och träning, men texten är alltid ritad likadant
+const vit=(X,Y,w,h)=>{const d=cx.getImageData(X,Y,w,h).data,m=[];for(let i=0;i<w*h;i++)m.push(d[i*4]>170&&d[i*4+1]>170&&d[i*4+2]>170&&Math.max(d[i*4],d[i*4+2])-Math.min(d[i*4],d[i*4+2])<60?1:0);return m};
+const rad=y=>{const w=230,h=12,m=vit(205,y,w,h);let a=w,b=-1,n=0,q=0;for(let i=0;i<w*h;i++)if(m[i]){const x=i%w;n++;if(x<a)a=x;if(x>b)b=x}if(n<20)return 0;for(let j=0;j<h;j++)for(let x=a;x<=b;x++)q=Math.imul(q,31)+m[j*w+x]|0;return q};
+const letar=t=>{for(let y=170;y<440;y++)if(rad(y)===t)return y;return-1};
+const titel=()=>{if(cv.width===320)return'bana';if(cv.width!==640)return'annat';const d=cx.getImageData(180,14,300,20).data;let q=0,n=0;for(let i=0;i<6000;i++){const b=d[i*4]<90&&d[i*4+1]<90&&d[i*4+2]<120?1:0;n+=b;q=Math.imul(q,31)+b|0}return TITEL[q]||(n<60?'ruta':'annat')};
+const TITEL={'-395090449':'copyright','-88991026':'startup','-92369535':'huvud','1792988950':'ladda','-1065490839':'spara'};
+const rod=(x,y)=>{const d=cx.getImageData(x,y,1,1).data;return d[0]>140&&d[1]<60&&d[2]<60},valdRad=y=>rod(240,y+4)&&rod(400,y+4);
+// Rutorna: [OK], respektive [Overwrite][Abort] där Overwrite är förvald
+const okRuta=()=>rod(350,282)&&rod(300,294)&&!rod(228,282),skrivOver=()=>rod(228,282)&&!rod(350,282);
+const SAVEGAME=576163495,TILLBAKA=-1997987424;
+let makro=null;const klick=(x,y)=>{mq=[x-BASE[0],y-BASE[1]];lp=[...mq];if(!mt)flush();setTimeout(()=>btn(0,true),200);setTimeout(()=>btn(0,false),380)};
+// Tittar på skärmen och svarar på det som faktiskt visas. Bilden måste stå still två gånger i rad, och samma svar upprepas först efter en stund
+const kor=(steg,max)=>new Promise(klar=>{const t0=Date.now();let fore='',gjort='',nar=0,kl=0;$('stage').classList.add('makro');ptr.clear();upd();show();$('fk').hidden=true;
+ makro=setInterval(()=>{let a=null;try{a=ci?steg():'fel'}catch(e){}const n=a?a.join?a[0]:a:'';const slut=v=>{clearInterval(makro);makro=null;$('stage').classList.remove('makro');klar(v)};
+  if(n==='klar'){if(!kl)kl=Date.now();if(Date.now()-kl>1300)slut(true);return}if(n==='fel'||Date.now()-t0>max)return slut(false);
+  const lika=n===fore;fore=n;if(!n||!lika||(n===gjort&&Date.now()-nar<1600))return;gjort=n;nar=Date.now();a[2]?klick(a[1],a[2]):tap(a[1])},130)});
+const sparaLopp=()=>{let skrivet=false,esc=false;return kor(()=>{const t=titel();
+  if(t==='bana'){if(skrivet)return'klar';return['esc',256]}
+  if(t==='spara'){if(okRuta()){skrivet=true;return['ok ruta',257]}if(skrivOver())return['over',257];if(rod(470,442))return['ok',257];if(rod(560,442))return['cancel',263];return null}
+  const y=letar(SAVEGAME);if(y<0)return null;if(skrivet){const u=letar(TILLBAKA);return u<0?null:valdRad(u)?['ut',257]:['upp',265]} // aldrig Esc här: i den menyn betyder det Abandon Race
+  
+  if(valdRad(y))return['valj',257];for(let q=176;q<440;q+=2)if(valdRad(q))return['ner'+q,264];return null},20000)};
+const laddaLopp=rad=>{let hamtat=false;return kor(()=>{const t=titel();
+  if(t==='bana')return hamtat?'klar':null;
+  if(hamtat&&t!=='ladda')return t==='annat'||t==='ruta'?['vidare',257]:null;
+  if(t==='copyright'||t==='ruta')return[t,257];
+  if(t==='startup')return valdRad(302)?['s2',257]:valdRad(266)?['s1',264]:null;
+  if(t==='huvud')return valdRad(228)?['h2',257]:valdRad(194)?['h1',264]:null;
+  if(t==='ladda'){if(okRuta()){hamtat=true;return['hamtat',257]}const y=174+rad*RADH;return rod(330,y)&&rod(380,y)?['ok',475,443]:['fil',235,y]}
+  return null},60000)};
+const RADH=17;window.__lab={cock,rad,letar,titel,rod,valdRad,okRuta};
 // Sparade lopp hamnar i GPSAVES. När en fil där ändras sparas den direkt i webbläsaren, men aldrig mitt under körning
-let sig=null,busy=false;const look=async()=>{if(!ci||busy||document.hidden||document.querySelector('.drive'))return;busy=true;try{
- const fs=[],walk=(n,p)=>(n.nodes||[]).forEach(x=>x.nodes?walk(x,p+x.name+'/'):/(^|\/)gpsaves\/$/i.test(p)&&fs.push(p+x.name));walk(await ci.fsTree(),'');
- let h=0;for(const f of fs){const b=await ci.fsReadFile(f);h=h*31+b.length|0;for(let i=0;i<b.length;i++)h=h*31+b[i]|0}
- if(sig!==null&&h!==sig){await store(false);note('Loppet är sparat i den här webbläsaren.',4000)}sig=h}catch(e){}busy=false};setInterval(look,3000);
-$('sv').onclick=()=>{store(false);note('Spara ett lopp: tryck på Esc under körning, välj Save Game, gå till OK och tryck Enter (Cancel är förvald). Du behöver inte skriva något namn. Hämta det sedan med Load Game. Hjälpmedel och inställningar: Main Menu, Exit from Game, Save changes på Yes.',11000);$('sv').blur()};
+let sig=null,busy=false;const lopp=async()=>{const fs=[],walk=(n,p)=>(n.nodes||[]).forEach(x=>x.nodes?walk(x,p+x.name+'/'):/(^|\/)gpsaves\/$/i.test(p)&&fs.push(p+x.name));walk(await ci.fsTree(),'');return fs};
+const look=async tvinga=>{if(!ci||busy||!tvinga&&(makro||document.hidden||document.querySelector('.drive')))return false;busy=true;let nytt=false;try{
+ const ny={};for(const f of await lopp()){const b=await ci.fsReadFile(f);let h=b.length;for(let i=0;i<b.length;i++)h=h*31+b[i]|0;ny[f]=h}
+ if(sig){const f=Object.keys(ny).find(f=>ny[f]!==sig[f]);if(f){nytt=await store(false);await put('lopp',f);if(!tvinga)note(nytt?'Loppet är sparat i den här webbläsaren.':'Det gick inte att spara här.',4000)}}sig=ny}catch(e){}busy=false;return nytt};setInterval(look,3000,false);
+$('sv').onclick=async()=>{$('sv').blur();if(makro||!ci)return;const t=titel();
+ if(t!=='bana'&&letar(SAVEGAME)<0){note(await store(false)?'Allt i spelet är sparat här. Ett lopp sparar du med samma knapp när du sitter i bilen.':'Det gick inte att spara här.',6000);return}
+ while(busy)await new Promise(r=>setTimeout(r,50));if(!sig)await look(true);
+ note('Sparar loppet …',20000);const ok=await sparaLopp();let i=0;while(busy&&i++<100)await new Promise(r=>setTimeout(r,50));const s=ok&&await look(true);
+ note(s?'Sparat. Står det PAUSED, tryck Paus för att köra vidare.':'Loppet blev inte sparat. Försök igen, eller spara via Esc och Save Game.',6000)};
+const fortsatt=async()=>{note('Hämtar ditt lopp …',60000);let rad=0;try{const f=(await lopp()).map(x=>x.toUpperCase()).sort(),n=await get('lopp');rad=Math.max(0,f.indexOf(String(n).toUpperCase()))}catch(e){}
+ const ok=await laddaLopp(rad);note(ok?'Här var du. Står det PAUSED, tryck Paus för att köra.':'Hittade inte loppet. Välj Load Game i huvudmenyn.',6000)};
 document.addEventListener('visibilitychange',()=>{if(!ci)return;if(document.hidden){ptr.clear();upd();ci.pause();ac&&ac.suspend()}else{ci.resume();wake()}});
 window.__d={get ci(){return ci},key,get q(){return stat},get ac(){return ac}};
 }</script></body></html>
